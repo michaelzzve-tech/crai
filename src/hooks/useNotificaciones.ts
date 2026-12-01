@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { MODULOS } from '../config/modulos';
 import { repositorio } from '../data';
-import { calcularNotificaciones, textoNotificacion } from '../services/notificacionService';
+import { calcularNotificaciones, recordatorioLlaves, textoNotificacion } from '../services/notificacionService';
 import { EVENTO_CAMBIO } from '../services/registroService';
 import type { Registro } from '../types';
 import { useAhora } from './useAhora';
@@ -40,6 +40,7 @@ export function useNotificaciones() {
   const [leidas, setLeidas] = useState(leerLeidas);
   const [permiso, setPermiso] = useState(() => (hayAvisosDelSistema() ? Notification.permission : 'denied'));
   const enviadas = useRef(new Set<string>());
+  const avisoLlaves = useRef<Notification | null>(null);
   const ahora = useAhora(15_000);
 
   const recargar = useCallback(async () => {
@@ -62,25 +63,30 @@ export function useNotificaciones() {
   }, [recargar]);
 
   const notificaciones = useMemo(
-    () => MODULOS_CON_AVISOS.flatMap((m, i) => calcularNotificaciones(m, registros[i], ahora)),
+    () => [...recordatorioLlaves(ahora), ...MODULOS_CON_AVISOS.flatMap((m, i) => calcularNotificaciones(m, registros[i], ahora))],
     [registros, ahora],
   );
   const sinLeer = notificaciones.filter((n) => !leidas.has(n.clave));
 
   // Aviso del sistema (fuera de la página) una sola vez por notificación nueva.
   useEffect(() => {
+    if (avisoLlaves.current && !notificaciones.some((n) => n.clave === avisoLlaves.current?.tag)) {
+      avisoLlaves.current.close();
+      avisoLlaves.current = null;
+    }
     if (permiso !== 'granted') return;
     for (const n of sinLeer) {
       if (enviadas.current.has(n.clave)) continue;
       enviadas.current.add(n.clave);
       const { titulo, detalle } = textoNotificacion(n);
       try {
-        new Notification(titulo, { body: detalle, tag: n.clave, requireInteraction: n.tipo === 'vencido' });
+        const aviso = new Notification(titulo, { body: detalle, tag: n.clave, requireInteraction: n.tipo === 'vencido' });
+        if (n.tipo === 'llaves') avisoLlaves.current = aviso;
       } catch {
         // Algunos navegadores solo permiten avisos desde un service worker.
       }
     }
-  }, [sinLeer, permiso]);
+  }, [notificaciones, sinLeer, permiso]);
 
   const marcarLeidas = useCallback((claves: string[]) => {
     setLeidas((actual) => {

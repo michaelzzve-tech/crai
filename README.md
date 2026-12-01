@@ -117,6 +117,7 @@ y pegue los mismos dos valores.
   se toma sola en el momento y se muestra el **tiempo transcurrido** desde la hora de inicio. En los
   cubículos, al confirmar la salida se guarda la hora exacta de ese momento, aunque sea antes o
   después de la hora de fin, y se indica cuántos minutos se adelantó o se atrasó.
+- **Recordatorio de llaves**. Los viernes, desde las 5:30 p. m. hasta las 7:00 p. m. de Caracas, la aplicación abierta muestra el aviso de entregar las llaves de las salas especiales en vigilancia.
 - **Centro de notificaciones** (campana del encabezado): avisa cuando a una reserva de
   cubículo le faltan 10 minutos o menos para su hora de fin, y cuando ya se venció. Los
   avisos nuevos aparecen destacados en la esquina inferior (en rojo los vencidos) y la fila

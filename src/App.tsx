@@ -60,10 +60,11 @@ function Principal({ correo, cerrarSesion }: { correo?: string; cerrarSesion?: (
   const { notificaciones, sinLeer, leidas, marcarLeidas, permiso, pedirPermiso } = useNotificaciones();
 
   const abrirNotificacion = (n: Notificacion) => {
+    marcarLeidas([n.clave]);
+    if (n.tipo === 'llaves') return;
     setModulo(n.modulo);
     setVista('modulo');
     setPestana('registro');
-    marcarLeidas([n.clave]);
   };
 
   return (
