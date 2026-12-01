@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { descargarInformePdf } from '../../services/informePdf';
 import {
-  dosCifras, generarInforme, horasCortas, lineasGrupo, lineasInstitucion, OPCIONES_FILTRO, periodoDelMes, periodoDeMes,
+  dosCifras, metricasPeriodo, generarInforme, horasCortas, lineasGrupo, lineasInstitucion, OPCIONES_FILTRO, periodoDelMes, periodoDeMes,
   SIN_FILTRO, type Cuadro, type FiltroInforme, type HorasLaptops, type Informe, type Periodo, type Servicio,
 } from '../../services/informeService';
 import { BorrarRegistros } from '../BorrarRegistros';
@@ -254,7 +254,7 @@ export function Informes() {
 
   return (
     <main>
-      <Respaldo />
+
 
       <section className="formulario">
         <h2>Informe de actividades</h2>
@@ -290,6 +290,7 @@ export function Informes() {
         <VistaInforme key={`${periodo.desde}-${periodo.hasta}-${version}`} informe={informe} />
       )}
 
+      <Respaldo />
       <CopiaCompleta onImportado={() => setVersion((v) => v + 1)} />
       <BorrarRegistros onBorrado={() => setVersion((v) => v + 1)} />
     </main>
@@ -308,11 +309,14 @@ function VistaInforme({ informe }: { informe: Informe }) {
   const cuadros = informe.comparativos.slice(0, Math.max(0, partes - 1));
   return (
     <>
-      <section className="panel portada-informe">
-        <p><strong>INFORME DE ACTIVIDADES</strong></p>
-        <p><strong>CENTRO DE RECURSOS DE APRENDIZAJE E INVESTIGACIÓN</strong></p>
-        <p><strong>BIBLIOTECA HERMANO KORTA S.J.</strong></p>
-        <p>Reporte Mensual | <strong>{informe.titulo}</strong></p>
+      <section className="panel resumen-periodo">
+        <h2>Actividad del período</h2>
+        <p>{informe.titulo}</p>
+        <dl className="metricas-periodo">
+          {metricasPeriodo(informe).map(({ etiqueta, valor }) => (
+            <div key={etiqueta}><dt>{etiqueta}</dt><dd>{valor}</dd></div>
+          ))}
+        </dl>
         {informe.filtros.map((f) => <p key={f.etiqueta} className="filtro-portada">{f.etiqueta}: <strong>{f.valor}</strong></p>)}
       </section>
 

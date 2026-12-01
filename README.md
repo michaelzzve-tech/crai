@@ -152,6 +152,7 @@ y pegue los mismos dos valores.
   alguna de esas fechas choca con otra reserva no se crea ninguna y se indica qué fechas chocan. Cada
   fecha de la serie se modifica o se mueve por separado, y al cancelar se elige **Solo esta fecha** o
   **Esta y las siguientes**.
+- **Actividad del período** reúne los préstamos de laptops y las reservas de cubículos, Podcast y salas especiales en cuatro tarjetas. La primera página del PDF muestra las mismas cifras para el período y los filtros elegidos.
 - **Informes** (ícono de gráfica en el extremo derecho del encabezado): informe de actividades con el formato
   del reporte mensual del CRAI, para un mes (campo **Mes**) o un rango de fechas (por defecto, el mes actual):
   - **Sala Podcast separada de los cubículos**: tiene sus propios totales de reservas, usuarios y horas de uso, detalle por institución y condición, y cuadros y gráficas por género e institución. La separación se aplica también al PDF y a su detalle de reservas, incluidos los registros históricos. Los filtros se aplican a ambos servicios; Podcast no suma en las métricas de cubículos.

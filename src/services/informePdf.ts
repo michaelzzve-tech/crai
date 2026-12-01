@@ -2,7 +2,7 @@ import logoCrai from '../assets/logo-crai.png';
 import { CUBICULOS, LAPTOPS } from '../config/modulos';
 import { formatearFecha } from '../utils/fechas';
 import {
-  COLORES_SERIES, horasCortas, lineasGrupo, lineasInstitucion, type Cuadro, type Informe, type Servicio,
+  COLORES_SERIES, metricasPeriodo, horasCortas, lineasGrupo, lineasInstitucion, type Cuadro, type Informe, type Servicio,
 } from './informeService';
 import { columnasDetalle, columnasSalas, type Columna } from './respaldo';
 
@@ -15,7 +15,7 @@ const AZUL: Color = [29, 78, 216];
 const TEXTO: Color = [31, 41, 51];
 const SUAVE: Color = [97, 110, 124];
 const BORDE: Color = [217, 226, 236];
-const FONDO_CUADRO: Color = [219, 234, 254];
+const FONDO_CUADRO: Color = [237, 246, 244];
 
 const rgb = (hex: string): Color => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as Color;
 
@@ -97,14 +97,25 @@ export async function descargarInformePdf(informe: Informe): Promise<void> {
 
   // Portada
   membrete();
-  y = 40;
   color(TEXTO);
-  fuente(11, true);
-  for (const linea of ['INFORME DE ACTIVIDADES', 'CENTRO DE RECURSOS DE APRENDIZAJE E INVESTIGACIÓN', 'BIBLIOTECA HERMANO KORTA S.J.']) {
-    doc.text(linea, centro, y, { align: 'center' });
-    y += 8;
-  }
-  lineaCentrada('Reporte Mensual', informe.titulo, '  |  ');
+  fuente(21, true);
+  doc.text('Informe de actividades', margen, y);
+  y += 7;
+  fuente(10);
+  doc.text(`Biblioteca Hermano Korta S.J.  |  ${informe.titulo}`, margen, y);
+  y += 6;
+  const tarjetas = metricasPeriodo(informe);
+  const anchoTarjeta = (ancho - 3) / 2;
+  tarjetas.forEach(({ etiqueta, valor }, i) => {
+    const x = margen + (i % 2) * (anchoTarjeta + 3);
+    doc.setFillColor(...FONDO_CUADRO);
+    doc.roundedRect(x, y, anchoTarjeta, 18, 2, 2, 'F');
+    fuente(16, true);
+    doc.text(String(valor), x + 4, y + 8);
+    fuente(9);
+    doc.text(etiqueta, x + 4, y + 14);
+    if (i % 2 === 1) y += 21;
+  });
   // Filtros activos (horario, instituciones…), para que se sepa qué registros entraron.
   if (informe.filtros.length) {
     y += 1;
@@ -188,7 +199,7 @@ export async function descargarInformePdf(informe: Informe): Promise<void> {
       ...meses.map((m) => [m.mes, String(m.prestamos), horasCortas(m.minutos), horasCortas(m.acumulado)]),
       ['TOTAL', String(meses.reduce((s, m) => s + m.prestamos, 0)), horasCortas(total), horasCortas(total)],
     ];
-    doc.setDrawColor(...TEXTO);
+    doc.setDrawColor(...BORDE);
     doc.setLineWidth(0.2);
     const celdas = (valores: string[], negrita: boolean, fondo?: Color) => {
       let x = x0;
@@ -240,14 +251,14 @@ export async function descargarInformePdf(informe: Informe): Promise<void> {
       y += alto;
     };
     const encabezado = ['Laptop', ...meses.map((m) => m.mes.slice(0, 3)), 'Total', 'Préstamos'];
-    doc.setDrawColor(...TEXTO);
+    doc.setDrawColor(...BORDE);
     doc.setLineWidth(0.2);
     celdas(encabezado, true, FONDO_CUADRO);
     for (const l of porLaptop) {
       // Si no cabe la fila, sigue en otra página repitiendo el encabezado.
       if (y + alto > altoPagina - margen) {
         nuevaPagina();
-        doc.setDrawColor(...TEXTO);
+        doc.setDrawColor(...BORDE);
         doc.setLineWidth(0.2);
         celdas(encabezado, true, FONDO_CUADRO);
       }
@@ -268,7 +279,7 @@ export async function descargarInformePdf(informe: Informe): Promise<void> {
       ['TOTALES', ...cuadro.meses.map((_, i) => formato(suma(cuadro.filas.map((f) => f.valores[i])))),
         formato(suma(cuadro.filas.flatMap((f) => f.valores)))],
     ];
-    doc.setDrawColor(...TEXTO);
+    doc.setDrawColor(...BORDE);
     doc.setLineWidth(0.2);
     // Título del cuadro
     doc.setFillColor(...FONDO_CUADRO);

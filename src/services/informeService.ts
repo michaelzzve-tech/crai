@@ -586,3 +586,13 @@ export function lineasInstitucion(b: BloqueInstitucion, servicio: Servicio): str
     `Uso total de ${RECURSOS[tipo]}: ${horasYMinutos(b.minutos)}`,
   ];
 }
+
+/** Cantidad de operaciones del período después de aplicar los filtros. */
+export function metricasPeriodo(informe: Informe) {
+  return [
+    { etiqueta: 'Préstamos de laptops', valor: informe.detallePrestamos.length },
+    { etiqueta: 'Reservas de cubículos', valor: informe.detalleReservas.length },
+    { etiqueta: 'Reservas de Podcast', valor: informe.detallePodcast.length },
+    { etiqueta: 'Reservas de salas especiales', valor: informe.detalleSalas.length },
+  ];
+}
