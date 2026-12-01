@@ -1,15 +1,25 @@
 import { nombreRecurso, type Modulo } from '../config/modulos';
+import { diaDe, horaActual } from '../utils/fechas';
 import type { Registro } from '../types';
 import { estaPorVencer, estaVencido } from './registroService';
 
 export type TipoNotificacion = 'por-vencer' | 'vencido';
 
-export interface Notificacion {
+interface AvisoReserva {
   clave: string; // Única por registro y tipo, para recordar cuáles se leyeron
   tipo: TipoNotificacion;
   modulo: Modulo;
   registro: Registro;
   minutos: number; // Que faltan (por vencer) o que pasaron (vencido)
+}
+
+export type Notificacion = AvisoReserva | { tipo: 'llaves'; clave: string };
+
+export function recordatorioLlaves(ahora: Date): Notificacion[] {
+  const dia = diaDe(ahora);
+  const hora = horaActual(ahora);
+  if (new Date(dia).getUTCDay() !== 5 || hora < '17:30' || hora >= '19:00') return [];
+  return [{ tipo: 'llaves', clave: `llaves:${dia}` }];
 }
 
 /** Avisos de los registros activos con hora de fin: por vencer y vencidos (estos primero). */
@@ -29,6 +39,7 @@ export function calcularNotificaciones(modulo: Modulo, registros: Registro[], ah
 
 /** Título y detalle para mostrar una notificación. */
 export function textoNotificacion(n: Notificacion): { titulo: string; detalle: string } {
+  if (n.tipo === 'llaves') return { titulo: 'Salas especiales', detalle: 'Recuerda dejar las llaves de las Salas especiales en vigilancia' };
   const nombre = `${n.modulo.recurso} ${nombreRecurso(n.registro.recursoId)}`;
   if (n.tipo === 'vencido') {
     return {
