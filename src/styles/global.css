@@ -147,6 +147,7 @@ td { border-bottom: 1px solid var(--borde); padding: 8px; vertical-align: top; }
 /* Avisos destacados (sobre la página) */
 .avisos-destacados { position: fixed; bottom: 16px; right: 16px; z-index: 30; display: grid; gap: 10px; width: min(380px, calc(100vw - 32px)); }
 .destacado { display: flex; align-items: flex-start; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.25); color: #fff; }
+.destacado-llaves { background: #164b91; }
 .destacado-vencido { background: var(--alerta); }
 .destacado-por-vencer { background: var(--aviso); }
 .destacado button { border: none; background: transparent; color: inherit; }
