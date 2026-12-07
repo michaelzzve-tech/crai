@@ -117,6 +117,7 @@ y pegue los mismos dos valores.
   se toma sola en el momento y se muestra el **tiempo transcurrido** desde la hora de inicio. En los
   cubículos, al confirmar la salida se guarda la hora exacta de ese momento, aunque sea antes o
   después de la hora de fin, y se indica cuántos minutos se adelantó o se atrasó.
+- **Navidad 2026**. El encabezado muestra un pequeño banner navideño desde el 7 de diciembre hasta la medianoche que inicia el 1 de enero de 2027, hora de Caracas.
 - **Recordatorio de llaves**. Los viernes, desde las 5:30 p. m. hasta las 7:00 p. m. de Caracas, la aplicación abierta muestra en azul el aviso de entregar las llaves de las salas especiales en vigilancia.
 - **Centro de notificaciones** (campana del encabezado): avisa cuando a una reserva de
   cubículo le faltan 10 minutos o menos para su hora de fin, y cuando ya se venció. Los
