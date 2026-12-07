@@ -2,6 +2,15 @@ import type { ReactNode } from 'react';
 import logo from '../../assets/logo-crai-interno.png';
 import type { Modulo } from '../../config/modulos';
 
+import { useAhora } from '../../hooks/useAhora';
+import { diaDe } from '../../utils/fechas';
+
+function BannerNavidad() {
+  const dia = diaDe(useAhora(60_000));
+  if (dia < '2026-12-07' || dia >= '2027-01-01') return null;
+  return <span className="banner-navidad"><span aria-hidden="true">🎄</span> Navidad 2026</span>;
+}
+
 export type Pestana = 'registro' | 'recursos' | 'historial';
 /** Lo que se muestra debajo del encabezado: un módulo, las salas especiales o los informes. */
 export type Vista = 'modulo' | 'salas' | 'informes';
@@ -36,7 +45,10 @@ export function Encabezado({ modulos, modulo, onCambiarModulo, vista, onVista, a
       <div className="encabezado-fila">
         <div className="marca">
           <img className="encabezado-logo" src={logo} alt="CRAI" />
-          <h1>Préstamos y reservas</h1>
+          <div>
+            <h1>Préstamos y reservas</h1>
+            <BannerNavidad />
+          </div>
         </div>
         <div className="sesion">
           {notificaciones}
