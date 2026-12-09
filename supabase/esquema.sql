@@ -46,6 +46,8 @@ create table reservas (
 );
 alter table public.prestamos add column if not exists solicitado_por text;
 
+alter table public.reservas add column if not exists solicitado_por text;
+
 -- Reservas recurrentes de cubículos: mismo valor en todas las fechas de la serie.
 alter table reservas add column serie_id text;
 -- Fecha de registro de las reservas de cubículos (cuándo se pidió; solo informativa).

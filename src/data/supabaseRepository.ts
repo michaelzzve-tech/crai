@@ -204,7 +204,8 @@ export class SupabaseRepositorio implements Repositorio {
   async guardarRegistro(tabla: string, registro: Registro) {
     const { error } = await this.db.from(tabla).upsert(aFilaRegistro(registro));
     if (error?.code === 'PGRST204' && error.message.includes('solicitado_por')) {
-      throw new Error('Para guardar el solicitante, aplique la actualización solicitado-por-laptops.sql en Supabase.');
+      const modulo = tabla === 'reservas' ? 'cubiculos' : 'laptops';
+      throw new Error(`Para guardar el solicitante, aplique la actualización solicitado-por-${modulo}.sql en Supabase.`);
     }
     revisar(error);
   }
