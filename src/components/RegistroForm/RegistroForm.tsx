@@ -284,20 +284,16 @@ export function RegistroForm({ modulo, recursos, ejecutar, inicial, conRecurrenc
       </div>
       <div className="campos">
         <CampoNombre valor={datos.nombre} onCambiar={cambiar('nombre')} onElegir={(r) => { setDatos({ ...datos, ...datosDe(r, modulo) }); setOtroMotivo(esMotivoPropio(r.motivo)); }} />
-        {modulo.id === 'laptops' && (
-          <>
-            <label className="casilla">
-              <input type="checkbox" checked={datos.solicitadoPor != null}
-                onChange={(e) => setDatos({ ...datos, solicitadoPor: e.target.checked ? '' : null })} />
-              Solicitado por
-            </label>
-            {datos.solicitadoPor != null && (
-              <label>
-                Nombre del solicitante
-                <input required value={datos.solicitadoPor} onChange={(e) => cambiar('solicitadoPor')(e.target.value)} />
-              </label>
-            )}
-          </>
+        <label className="casilla">
+          <input type="checkbox" checked={datos.solicitadoPor != null}
+            onChange={(e) => setDatos({ ...datos, solicitadoPor: e.target.checked ? '' : null })} />
+          Solicitado por
+        </label>
+        {datos.solicitadoPor != null && (
+          <label>
+            Nombre del solicitante
+            <input required value={datos.solicitadoPor} onChange={(e) => cambiar('solicitadoPor')(e.target.value)} />
+          </label>
         )}
         <Desplegable id="registro-genero" titulo="Género" valor={datos.genero} opciones={GENEROS} onCambiar={cambiar('genero')} />
         <Desplegable

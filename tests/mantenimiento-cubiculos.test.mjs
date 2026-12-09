@@ -102,3 +102,18 @@ test('la copia completa restaura mantenimientos y acepta copias anteriores', asy
   await copia.importarCopia(await copia.leerCopia(new File([JSON.stringify(nueva)],'copia.json')),'REEMPLAZAR');
   assert.equal((await repositorio.listarMantenimientosCubiculos())[0].nota,'Restaurado');
 });
+
+test('guarda el solicitante en cada fecha y permite editarlo o quitarlo de una reserva', async () => {
+  await reiniciar();
+  const diaSemana = new Date(manana).getUTCDay();
+  const serie = await servicio.registrarSerie(CUBICULOS, { ...reserva, solicitadoPor: ' Ana ' },
+    { hasta: sumarDias(manana, 7), dias: [diaSemana] });
+  assert.deepEqual(serie.map(r => r.solicitadoPor), ['Ana', 'Ana']);
+  const editada = await servicio.modificarRegistro(CUBICULOS, serie[0], { ...reserva, solicitadoPor: 'Luis' });
+  assert.equal(editada.solicitadoPor, 'Luis');
+  await servicio.modificarRegistro(CUBICULOS, editada, { ...reserva, solicitadoPor: null });
+  const guardadas = await repositorio.listarRegistros('reservas');
+  assert.equal(guardadas.find(r => r.id === editada.id).solicitadoPor, null);
+  assert.equal(guardadas.find(r => r.id === serie[1].id).solicitadoPor, 'Ana');
+  assert.ok(guardadas.every(r => r.nombre === reserva.nombre));
+});

@@ -21,7 +21,7 @@ export function columnasDetalle(modulo: Modulo): Columna[] {
   const comunes: Columna[] = [
     { titulo: modulo.recurso, ancho: 10, valor: (r) => nombreRecurso(r.recursoId) },
     { titulo: 'Nombre', ancho: 28, valor: (r) => r.nombre },
-    ...(modulo.id === 'laptops' ? [{ titulo: 'Solicitado por', ancho: 24, valor: (r: Registro) => r.solicitadoPor ?? '' }] : []),
+    { titulo: 'Solicitado por', ancho: 24, valor: (r) => r.solicitadoPor ?? '' },
     { titulo: 'Género', ancho: 12, valor: (r) => r.genero ?? '' },
     { titulo: 'Instituto', ancho: 10, valor: (r) => r.instituto },
     { titulo: 'Condición', ancho: 12, valor: (r) => r.condicion },

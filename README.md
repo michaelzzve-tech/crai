@@ -319,3 +319,5 @@ Pruebas de la programación de laptops: `npm test` (datos en memoria, sin conexi
 Al crear o editar un préstamo individual o en masa, active **Solicitado por** para anotar el nombre de quien pide la reserva. El nombre del registro formal sigue en **Nombre**. Desactive la casilla al editar para retirar el solicitante.
 
 En una instalación existente de Supabase, abra **SQL Editor**, ejecute el contenido de [solicitado-por-laptops.sql](supabase/solicitado-por-laptops.sql) y publique la actualización. El script agrega una columna opcional y conserva los registros existentes. En modo local el campo funciona directamente.
+
+En **Cubículos**, la misma casilla aparece al crear o modificar una reserva. En una serie recurrente se guarda el solicitante en cada fecha. Para habilitar su almacenamiento en Supabase, ejecute [solicitado-por-cubiculos.sql](supabase/solicitado-por-cubiculos.sql) en **SQL Editor** antes de publicar.
