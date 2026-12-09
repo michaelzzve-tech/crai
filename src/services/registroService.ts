@@ -145,6 +145,9 @@ async function prepararRegistro(modulo: Modulo, datos: NuevoRegistro, recursos: 
     throw new Error('La cantidad de usuarios debe ser un número entero mayor que 0.');
   }
 
+  if (modulo.id === 'laptops' && datos.solicitadoPor != null && !datos.solicitadoPor.trim()) {
+    throw new Error('Escriba el nombre del solicitante.');
+  }
   if (!datos.motivo.trim()) throw new Error('Escriba el motivo de uso.');
   if (modulo.conFechaRegistro) {
     if (!datos.fechaRegistro) throw new Error('Indique la fecha de registro.');
@@ -158,6 +161,9 @@ async function prepararRegistro(modulo: Modulo, datos: NuevoRegistro, recursos: 
     id: anterior?.id ?? generarId(),
     recursoId: recurso.id,
     nombre: datos.nombre.trim(),
+    ...(modulo.id === 'laptops' && datos.solicitadoPor !== undefined
+      ? { solicitadoPor: datos.solicitadoPor?.trim() ?? (anterior?.solicitadoPor ? null : undefined) }
+      : {}),
     genero: datos.genero,
     instituto: datos.instituto,
     condicion: datos.condicion,

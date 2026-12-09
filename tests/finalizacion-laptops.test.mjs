@@ -63,3 +63,15 @@ test('respeta devolución anticipada, mantenimiento y otro préstamo activo', as
   await servicio.finalizarLaptopsProgramadas();
   assert.equal((await repositorio.listarRecursos('laptops'))[0].estado, 'ocupado');
 });
+
+test('el solicitante se guarda por laptop y puede quitarse sin cambiar el nombre formal', async () => {
+  await reiniciar();
+  const grupo = await servicio.registrarEnMasa(LAPTOPS, { ...datos, solicitadoPor: '  Ana  ' }, ['1', '2']);
+  assert.deepEqual(grupo.map((r) => r.solicitadoPor), ['Ana', 'Ana']);
+  await assert.rejects(servicio.modificarRegistro(LAPTOPS, grupo[0], { ...datos, solicitadoPor: '   ' }), /nombre del solicitante/);
+  await servicio.modificarRegistro(LAPTOPS, grupo[0], { ...datos, solicitadoPor: null });
+  const guardados = await repositorio.listarRegistros('prestamos');
+  assert.equal(guardados.find((r) => r.id === grupo[0].id).solicitadoPor, null);
+  assert.equal(guardados.find((r) => r.id === grupo[1].id).solicitadoPor, 'Ana');
+  assert.ok(guardados.every((r) => r.nombre === datos.nombre));
+});

@@ -15,6 +15,7 @@ export interface Registro {
   id: string;
   recursoId: string;
   nombre: string;
+  solicitadoPor?: string | null;
   genero?: string; // Vacío en registros anteriores a este campo
   instituto: string;
   condicion: string;
@@ -33,6 +34,7 @@ export interface Registro {
 /** Datos del formulario, en el mismo orden en que se muestran. */
 export interface NuevoRegistro {
   nombre: string;
+  solicitadoPor?: string | null;
   genero: string;
   instituto: string;
   condicion: string;
