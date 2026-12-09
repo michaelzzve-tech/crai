@@ -78,7 +78,7 @@ export function Historial({ modulo, registros }: Props) {
               return (
                 <tr key={r.id}>
                   <td><strong>{nombreRecurso(r.recursoId)}</strong></td>
-                  <td>{r.nombre}</td>
+                  <td>{r.nombre}{r.solicitadoPor && <div className="secundario">Solicitado por: {r.solicitadoPor}</div>}</td>
                   <td>{r.genero ?? '—'}</td>
                   <td>{r.instituto}</td>
                   <td>{r.condicion}</td>

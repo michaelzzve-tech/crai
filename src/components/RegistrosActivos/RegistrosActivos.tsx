@@ -135,6 +135,7 @@ export function RegistrosActivos({ modulo, recursos, registros, ejecutar }: Prop
                   <td><strong>{nombreRecurso(r.recursoId)}</strong></td>
                   <td>
                     {r.nombre}
+                    {r.solicitadoPor && <div className="secundario">Solicitado por: {r.solicitadoPor}</div>}
                     <div className="secundario">
                       {[r.genero, r.instituto, r.condicion, r.usuarios && `${r.usuarios} ${r.usuarios === 1 ? 'usuario' : 'usuarios'}`].filter(Boolean).join(' · ')}
                     </div>

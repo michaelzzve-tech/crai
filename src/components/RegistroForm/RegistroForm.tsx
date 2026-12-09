@@ -49,6 +49,7 @@ interface Props {
 function datosParaModificar(r: Registro): NuevoRegistro {
   return {
     nombre: r.nombre,
+    solicitadoPor: r.solicitadoPor,
     genero: r.genero ?? '',
     instituto: r.instituto,
     condicion: r.condicion,
@@ -238,7 +239,7 @@ export function RegistroForm({ modulo, recursos, ejecutar, inicial, conRecurrenc
     const recurso = nombreRecurso(datos.recursoId);
     if (grupo) {
       const mensaje = `Se ${grupo.length === 1 ? 'actualizó 1 préstamo' : `actualizaron los ${grupo.length} préstamos`} en masa de ${datos.nombre}.`;
-      if (await ejecutar(() => modificarEnMasa(modulo, grupo, datos), mensaje)) onListo?.();
+      if (await ejecutar(() => modificarEnMasa(modulo, grupo, { ...datos, solicitadoPor: datos.solicitadoPor === anterior?.solicitadoPor ? undefined : datos.solicitadoPor }), mensaje)) onListo?.();
       return;
     }
     if (anterior) {
@@ -283,6 +284,21 @@ export function RegistroForm({ modulo, recursos, ejecutar, inicial, conRecurrenc
       </div>
       <div className="campos">
         <CampoNombre valor={datos.nombre} onCambiar={cambiar('nombre')} onElegir={(r) => { setDatos({ ...datos, ...datosDe(r, modulo) }); setOtroMotivo(esMotivoPropio(r.motivo)); }} />
+        {modulo.id === 'laptops' && (
+          <>
+            <label className="casilla">
+              <input type="checkbox" checked={datos.solicitadoPor != null}
+                onChange={(e) => setDatos({ ...datos, solicitadoPor: e.target.checked ? '' : null })} />
+              Solicitado por
+            </label>
+            {datos.solicitadoPor != null && (
+              <label>
+                Nombre del solicitante
+                <input required value={datos.solicitadoPor} onChange={(e) => cambiar('solicitadoPor')(e.target.value)} />
+              </label>
+            )}
+          </>
+        )}
         <Desplegable id="registro-genero" titulo="Género" valor={datos.genero} opciones={GENEROS} onCambiar={cambiar('genero')} />
         <Desplegable
           id="registro-instituto"

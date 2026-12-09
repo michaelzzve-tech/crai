@@ -19,6 +19,7 @@ interface FilaRegistro {
   id: string;
   recurso_id: string;
   nombre: string;
+  solicitado_por?: string | null;
   genero: string | null;
   instituto: string;
   condicion: string;
@@ -54,6 +55,7 @@ const aRegistro = (f: FilaRegistro): Registro => ({
   id: f.id,
   recursoId: f.recurso_id,
   nombre: f.nombre,
+  solicitadoPor: f.solicitado_por ?? undefined,
   genero: f.genero ?? undefined,
   instituto: f.instituto,
   condicion: f.condicion,
@@ -73,6 +75,7 @@ const aFilaRegistro = (r: Registro): FilaRegistro => ({
   id: r.id,
   recurso_id: r.recursoId,
   nombre: r.nombre,
+  ...(r.solicitadoPor !== undefined ? { solicitado_por: r.solicitadoPor } : {}),
   genero: r.genero ?? null,
   instituto: r.instituto,
   condicion: r.condicion,
@@ -200,6 +203,9 @@ export class SupabaseRepositorio implements Repositorio {
 
   async guardarRegistro(tabla: string, registro: Registro) {
     const { error } = await this.db.from(tabla).upsert(aFilaRegistro(registro));
+    if (error?.code === 'PGRST204' && error.message.includes('solicitado_por')) {
+      throw new Error('Para guardar el solicitante, aplique la actualización solicitado-por-laptops.sql en Supabase.');
+    }
     revisar(error);
   }
 
