@@ -324,6 +324,8 @@ En **Cubículos**, la misma casilla aparece al crear o modificar una reserva. En
 
 ### Préstamos de libros
 
-En **Libros**, complete los datos personales, académicos y del ejemplar. El instituto determina las carreras o años y secciones disponibles. Con instituto **No aplica**, ambos campos se completan automáticamente. **Modificar o devolver** permite corregir los datos, indicar manualmente los días de retraso y registrar la devolución. Consulte los libros devueltos en **Ver historial**.
+En **Libros**, complete los datos personales, académicos y del ejemplar. El instituto determina las carreras o años y secciones disponibles. Con instituto **No aplica**, ambos campos se completan automáticamente. **Modificar o devolver** permite corregir los datos, consultar el vencimiento y los días de retraso y registrar la devolución. Consulte los libros devueltos en **Ver historial**.
 
 Antes de publicar, ejecute [libros.sql](supabase/libros.sql) en el editor SQL de Supabase. Crea la tabla de libros para los usuarios autenticados. En modo local se usa el navegador. Los informes y respaldos generales aún no incluyen Libros.
+
+El plazo de Libros es de 15 días de lunes a viernes a partir del día siguiente al préstamo, según la fecha de Caracas. El retraso cuenta solo días hábiles posteriores al vencimiento y se fija al registrar la devolución.

@@ -2,7 +2,9 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { campoCarreraDe, semestresDe, GENEROS, NO_APLICA, CONDICIONES_LIBROS, INSTITUTOS_LIBROS, GENEROS_LIBROS } from '../config/opciones';
 import { guardarLibro, listarLibros, type PrestamoLibro } from '../data/libros';
 import { generarId } from '../utils/id';
-import { formatearFecha } from '../utils/fechas';
+import { useAhora } from '../hooks/useAhora';
+import { vencimientoLibro, retrasoLibro } from '../utils/plazoLibro';
+import { diaDe, formatearDia, formatearFecha } from '../utils/fechas';
 import { Desplegable } from './RegistroForm/RegistroForm';
 
 const vacio: PrestamoLibro = {
@@ -16,7 +18,8 @@ export function Libros() {
   const [historial, setHistorial] = useState(false);
   const [error, setError] = useState('');
   const [ocupado, setOcupado] = useState(false);
-  const [retraso, setRetraso] = useState('0');
+  const hoy = diaDe(useAhora(60_000));
+  const vence = vencimientoLibro(datos.inicio ? diaDe(datos.inicio) : hoy);
 
   useEffect(() => {
     let vigente = true;
@@ -35,7 +38,6 @@ export function Libros() {
 
   function editar(libro: PrestamoLibro) {
     setDatos(libro);
-    setRetraso(String(libro.retraso));
     setError('');
   }
 
@@ -51,7 +53,7 @@ export function Libros() {
     const devolver = (e.nativeEvent as SubmitEvent).submitter?.getAttribute('value') === 'devolver';
     const ahora = new Date().toISOString();
     const libro = { ...datos, id: datos.id || generarId(), inicio: datos.inicio || ahora,
-      devolucion: devolver ? ahora : null, retraso: Number(retraso) };
+      devolucion: devolver ? ahora : null, retraso: datos.inicio ? retrasoLibro(vence, diaDe(ahora)) : 0 };
     setOcupado(true);
     setError('');
     try {
@@ -93,7 +95,8 @@ export function Libros() {
           {texto('titulo', 'Nombre del libro')}
           {texto('autor', 'Autor')}
           <Desplegable id="libro-genero" titulo="Género del libro" opciones={GENEROS_LIBROS} valor={datos.genero} onCambiar={genero => setDatos({ ...datos, genero })} />
-          <label>Días de retraso<input type="number" min="0" max="2147483647" required value={retraso} onChange={e => setRetraso(e.target.value)} /></label>
+          <label>Devolución prevista (15 días hábiles)<input readOnly value={formatearDia(vence)} /></label>
+          <label>Días de retraso<input readOnly value={retrasoLibro(vence, hoy)} /></label>
         </fieldset>
         {error && <p role="alert" className="texto-alerta">{error}</p>}
         <div className="botones">
@@ -108,16 +111,20 @@ export function Libros() {
           <button onClick={() => setHistorial(!historial)}>{historial ? 'Ver activos' : 'Ver historial'}</button>
         </div>
         {!visibles.length && <p className="vacio">{historial ? 'Sin devoluciones.' : 'Sin préstamos activos.'}</p>}
-        {visibles.map(r => (
+        {visibles.map(r => {
+          const limite = vencimientoLibro(diaDe(r.inicio));
+          return (
           <article className="fila-libro" key={r.id}>
             <div><strong>{r.titulo}</strong> · {r.autor} · {r.genero}
               <div>{r.nombre} · {r.condicion} · {r.instituto} · {r.carrera} · {r.semestre} · {r.sexo}</div>
               <div>{r.telefono} · {r.correo}</div>
-              <div className="secundario">Préstamo {formatearFecha(r.inicio)} {r.devolucion && ' · Devolución ' + formatearFecha(r.devolucion)} · Días de retraso {r.retraso}</div>
+              <div className="secundario">Préstamo {formatearFecha(r.inicio)} {r.devolucion && ' · Devolución ' + formatearFecha(r.devolucion)}</div>
+              <div>Devolución prevista {formatearDia(limite)} · Días de retraso {r.devolucion ? r.retraso : retrasoLibro(limite, hoy)}</div>
             </div>
             {!historial && <button disabled={ocupado} onClick={() => { editar(r); window.scrollTo(0, 0); }}>Modificar o devolver</button>}
           </article>
-        ))}
+          );
+        })}
       </section>
     </main>
   );
