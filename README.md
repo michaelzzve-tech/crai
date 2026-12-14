@@ -329,3 +329,5 @@ En **Libros**, complete los datos personales, académicos y del ejemplar. El ins
 Antes de publicar, ejecute [libros.sql](supabase/libros.sql) en el editor SQL de Supabase. Crea la tabla de libros para los usuarios autenticados. En modo local se usa el navegador. Los informes y respaldos generales aún no incluyen Libros.
 
 El plazo de Libros es de 15 días de lunes a viernes a partir del día siguiente al préstamo, según la fecha de Caracas. El retraso cuenta solo días hábiles posteriores al vencimiento y se fija al registrar la devolución.
+
+Al día siguiente de la fecha límite, cada préstamo activo vencido muestra **Preparar correo**. Se abre la aplicación de correo configurada con el destinatario, el asunto y el recordatorio del libro. Revise el mensaje y pulse **Enviar** allí. El botón desaparece al registrar la devolución.
