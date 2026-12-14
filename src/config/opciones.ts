@@ -62,3 +62,7 @@ export const MOTIVOS = ['Estudio', 'Tarea', 'Entretenimiento', 'TEG', 'Didáctic
 export const MOTIVOS_LAPTOPS = [...MOTIVOS.slice(0, -1), 'Soporte', OTRO_MOTIVO];
 
 // La cantidad de laptops y de cubículos está en src/config/modulos.ts.
+
+export const CONDICIONES_LIBROS = ['Estudiante', 'Docente', 'Otro'];
+export const INSTITUTOS_LIBROS = ['IUJO', 'ITJO', 'CFJO', NO_APLICA];
+export const GENEROS_LIBROS = ['Fantasía', 'Ciencia ficción', 'Literatura', 'Didáctico'];

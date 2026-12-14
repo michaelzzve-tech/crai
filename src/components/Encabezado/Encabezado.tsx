@@ -13,7 +13,7 @@ function BannerNavidad() {
 
 export type Pestana = 'registro' | 'recursos' | 'historial';
 /** Lo que se muestra debajo del encabezado: un módulo, las salas especiales o los informes. */
-export type Vista = 'modulo' | 'salas' | 'informes';
+export type Vista = 'modulo' | 'salas' | 'informes' | 'libros';
 
 interface Props {
   modulos: Modulo[];
@@ -70,6 +70,7 @@ export function Encabezado({ modulos, modulo, onCambiarModulo, vista, onVista, a
             {m.recursos}
           </button>
         ))}
+        <button className={vista === 'libros' ? 'modulo activo' : 'modulo'} onClick={() => onVista('libros')}>Libros</button>
         <button className={vista === 'salas' ? 'modulo activo' : 'modulo'} onClick={() => onVista('salas')}>
           Salas especiales
         </button>
@@ -82,7 +83,7 @@ export function Encabezado({ modulos, modulo, onCambiarModulo, vista, onVista, a
           <IconoGrafica />
         </button>
       </nav>
-      {vista !== 'informes' && (
+      {vista !== 'informes' && vista !== 'libros' && (
         <nav className="pestanas" aria-label="Sección">
           {pestanas.map((p) => (
             <button
