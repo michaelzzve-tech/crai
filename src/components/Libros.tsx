@@ -1,3 +1,4 @@
+import { correoLibro } from '../utils/correoLibro';
 import { useEffect, useState, type FormEvent } from 'react';
 import { campoCarreraDe, semestresDe, GENEROS, NO_APLICA, CONDICIONES_LIBROS, INSTITUTOS_LIBROS, GENEROS_LIBROS } from '../config/opciones';
 import { guardarLibro, listarLibros, type PrestamoLibro } from '../data/libros';
@@ -113,6 +114,7 @@ export function Libros() {
         {!visibles.length && <p className="vacio">{historial ? 'Sin devoluciones.' : 'Sin préstamos activos.'}</p>}
         {visibles.map(r => {
           const limite = vencimientoLibro(diaDe(r.inicio));
+          const enlace = correoLibro(r, limite, hoy);
           return (
           <article className="fila-libro" key={r.id}>
             <div><strong>{r.titulo}</strong> · {r.autor} · {r.genero}
@@ -121,6 +123,12 @@ export function Libros() {
               <div className="secundario">Préstamo {formatearFecha(r.inicio)} {r.devolucion && ' · Devolución ' + formatearFecha(r.devolucion)}</div>
               <div>Devolución prevista {formatearDia(limite)} · Días de retraso {r.devolucion ? r.retraso : retrasoLibro(limite, hoy)}</div>
             </div>
+            {enlace && (
+              <div className="aviso-libro">
+                <strong className="texto-alerta">Préstamo vencido</strong>
+                <a href={enlace} aria-label={`Preparar correo para ${r.nombre} por ${r.titulo}`}>Preparar correo</a>
+              </div>
+            )}
             {!historial && <button disabled={ocupado} onClick={() => { editar(r); window.scrollTo(0, 0); }}>Modificar o devolver</button>}
           </article>
           );

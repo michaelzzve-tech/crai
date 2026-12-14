@@ -457,3 +457,5 @@ label.casilla input { width: 18px; height: 18px; margin: 0; }
 
 .campos-libros { border: 0; padding: 0; margin: 0 0 16px; min-width: 0; }
 .fila-libro { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; padding: 14px 0; border-top: 1px solid var(--borde); overflow-wrap: anywhere; }
+.aviso-libro { display: grid; gap: 6px; }
+.aviso-libro a { color: var(--primario); font-weight: 600; }
