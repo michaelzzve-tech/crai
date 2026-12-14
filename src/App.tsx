@@ -1,3 +1,4 @@
+import { Libros } from './components/Libros';
 import { useEffect, useState } from 'react';
 import { CalendarioReservas } from './components/CalendarioReservas';
 import { Encabezado, type Pestana, type Vista } from './components/Encabezado';
@@ -92,7 +93,7 @@ function Principal({ correo, cerrarSesion }: { correo?: string; cerrarSesion?: (
       />
       <AvisosDestacados notificaciones={sinLeer} onAbrir={abrirNotificacion} onCerrar={(n) => marcarLeidas([n.clave])} />
       {/* `key` hace que cada módulo empiece con su propio estado. */}
-      {vista === 'informes' ? <Informes />
+      {vista === 'libros' ? <Libros /> : vista === 'informes' ? <Informes />
         : vista === 'salas' ? <Salas pestana={pestanaSalas === 'recursos' ? 'espacios' : 'reservas'} />
         : <VistaModulo key={modulo.id} modulo={modulo} pestana={pestana} />}
     </div>

@@ -321,3 +321,11 @@ Al crear o editar un préstamo individual o en masa, active **Solicitado por** p
 En una instalación existente de Supabase, abra **SQL Editor**, ejecute el contenido de [solicitado-por-laptops.sql](supabase/solicitado-por-laptops.sql) y publique la actualización. El script agrega una columna opcional y conserva los registros existentes. En modo local el campo funciona directamente.
 
 En **Cubículos**, la misma casilla aparece al crear o modificar una reserva. En una serie recurrente se guarda el solicitante en cada fecha. Para habilitar su almacenamiento en Supabase, ejecute [solicitado-por-cubiculos.sql](supabase/solicitado-por-cubiculos.sql) en **SQL Editor** antes de publicar.
+
+### Préstamos de libros
+
+En **Libros**, complete los datos personales, académicos y del ejemplar. El instituto determina las carreras o años y secciones disponibles. Con instituto **No aplica**, ambos campos se completan automáticamente. **Modificar o devolver** permite corregir los datos, consultar el vencimiento y los días de retraso y registrar la devolución. Consulte los libros devueltos en **Ver historial**.
+
+Antes de publicar, ejecute [libros.sql](supabase/libros.sql) en el editor SQL de Supabase. Crea la tabla de libros para los usuarios autenticados. En modo local se usa el navegador. Los informes y respaldos generales aún no incluyen Libros.
+
+El plazo de Libros es de 15 días de lunes a viernes a partir del día siguiente al préstamo, según la fecha de Caracas. El retraso cuenta solo días hábiles posteriores al vencimiento y se fija al registrar la devolución.
